@@ -1,74 +1,82 @@
-# P-80 hardware design
+# P-80 desktop punch and reader
 
-> **Status: concept.** Nothing here has been prototyped yet. Treat every part
-> choice and number as a starting point for the first build, not a spec.
+> **Status: designed, not built.** See [README.md](README.md) for what is
+> working code and what is still a plan.
 
-## What it does
+The P-80 is the computer-driven model. Plug it into anything with USB, drop
+a file on the `PUNCH` drive, and it punches a deck. Feed it a deck and it reads
+it back as keystrokes and as a file.
 
-One desktop unit, one USB-C cable:
+## How the host sees it
 
 | Function | How the host sees it | Why |
 |---|---|---|
-| Punch | USB Mass Storage drive named `PUNCH` | Every OS can copy a file to a drive. No driver. |
-| Read | USB HID keyboard (plus a `DECKS/` folder on the same drive) | Every OS accepts a keyboard. Cards "type" into any app. |
-| Status | USB CDC serial (optional, for `punchctl`) | Scriptable control and diagnostics. |
-
-All three are one composite USB device. TinyUSB on an RP2040 handles this
-combination out of the box.
+| Punch | USB Mass Storage drive named `PUNCH` | Every OS can copy a file to a drive. No driver |
+| Read | USB HID keyboard, plus a `DECKS/` folder on the same drive | Every OS accepts a keyboard. Cards "type" into any app |
+| Status | USB CDC serial (optional, for `punchctl`) | Scriptable control and diagnostics |
 
 **Known limitation:** HID keyboards send key positions, not characters. The
-reader assumes a US layout. For other layouts, read from `DECKS/` or the serial
-port instead.
+reader assumes a US layout. For other layouts, read from `DECKS/` or the serial port.
 
-## Block diagram
+## Built from
 
-```mermaid
-flowchart LR
-  USB[USB-C PD sink\n15 V / 3 A] --> BUCK5[Buck 15→5 V]
-  BUCK5 --> LDO[3.3 V LDO]
-  LDO --> MCU[RP2040 + 16 MB QSPI]
-  MCU <--> HOST[(Host computer)]
-  MCU --> STEP[Card-feed stepper\nTMC2209]
-  MCU --> BAIL[Punch bail motor\nDC + encoder]
-  MCU --> SOL[12× interposer solenoids\nlow-side MOSFETs]
-  RD[Read head\n12× IR LED / phototransistor] --> MCU
-  SENS[Card-present + jam sensors] --> MCU
-  USB --> STEP & BAIL & SOL
-```
+| Module | Doc |
+|---|---|
+| Card path with lockstep transport | [modules/card-path.md](modules/card-path.md) |
+| PM-12 punch module | [modules/punch-module.md](modules/punch-module.md) |
+| RM-12 read module | [modules/read-module.md](modules/read-module.md) |
+| Electronics | [electronics/mainboard.md](electronics/mainboard.md) |
+| Printed parts | [printed/](printed) |
+| Enclosure | [enclosure/p80.scad](enclosure/p80.scad), look in [styling/RETRO.md](styling/RETRO.md) |
 
-## Mechanism
+## What happens when you punch a file
 
-Modeled loosely on the IBM 029 keypunch:
+1. The file lands on `PUNCH`. Text files punch as Hollerith, 80 characters a
+   card. Anything else punches as column-binary (12 bits a column, 120 bytes a card).
+2. The picker feeds a card. S2 sees its leading edge and the transport puts column 1 under the punches.
+3. The bail cycles at 10 strokes a second. For each used column the firmware
+   sets the interposers, the bail punches, and the card advances. Blank columns
+   are skipped during the dwell.
+4. After column 80 the card moves one card pitch to the read station, and the
+   next card starts at the punch. The finished card is read back **while** the
+   next one is punched.
+5. A mismatch sends the card to the reject pocket and re-queues its data.
 
-- **Punch stroke.** One motor-driven bail makes one stroke per column. Twelve
-  small solenoids push *interposers* under the punches that should fire. The
-  solenoids only move a lightweight interposer and never do the punching, so
-  they stay small and cool, and peak power stays inside USB-PD.
-- **Card feed.** A stepper drives pinch rollers. It advances one column
-  (0.087 in) per stroke and registers the card against a fixed edge stop.
-- **Verify.** After punching, every card passes the read head before it goes
-  to the stacker. A mismatch sends it to the reject pocket and the column data
-  is re-queued.
-- **Chad bin.** A removable drawer under the die. Volume target is about
-  20,000 cards' worth.
+## Front panel
 
-## Card geometry
+- Amber 4-digit 7-segment display (an HT16K33 backpack) behind smoked acrylic: column number while
+  punching, card count while reading, short codes when something needs you.
+- Four lamps: READY, CHECK, HOPPER, CHAD.
+- Four chrome toggles: FEED, REL (release), START, STOP.
 
-See [`mechanical/card-spec.md`](mechanical/card-spec.md).
+## Performance targets
 
-## Firmware split
+These are the numbers the design is built around. They replace the earlier
+placeholder figures.
 
-| Layer | Location | Notes |
+| | Target |
+|---|---|
+| Punch | Up to 10 columns/s; about 10 text cards a minute |
+| Read only | About 100 cards a minute |
+| Hopper / stacker | 250 cards in, 250 out, reject pocket for 20 |
+| Chad drawer | 1.6 L, about 20,000 typical text cards |
+| Power | 12 V 5 A DC brick; USB for data |
+| Size | About 420 × 230 × 150 mm |
+
+## Firmware status
+
+| Layer | Location | State |
 |---|---|---|
-| Hollerith encode/decode | `firmware/src/hollerith.c` | Portable C with host tests. Done. |
-| Column-binary encode | todo | 12 bits per column, 120 bytes per card |
-| USB composite (MSC + HID + CDC) | todo | TinyUSB on RP2040 |
-| Motion/punch sequencing | todo | Stepper + bail encoder interrupt |
-| Read + verify | todo | 12-channel threshold with per-card calibration |
+| Hollerith encode/decode | `firmware/src/hollerith.c` | Done, host-tested |
+| Keypunch logic (shared with K-29) | `firmware/src/keypunch.c` | Done, host-tested |
+| Column-binary encode | — | Not written |
+| USB composite (MSC + HID + CDC) | — | Not written (TinyUSB) |
+| Motion, bail sync, punch sequencing | — | Not written |
+| Read, calibration, verify | — | Not written |
 
 ## Open questions
 
-- Die and punch sourcing. Hardened steel rectangular punches at
-  0.055 × 0.125 in are the hard part, and probably need custom wire EDM.
-- Whether a linear contact image sensor beats 12 discrete IR pairs for reading.
-- Noise. The chunk is a feature, but there are limits.
+- How long a drilled mild-steel die lasts before the holes get ragged (O1 tool steel should last much longer).
+- Shear strength and IR transmission of the actual card stock.
+- Whether a contact image sensor would read better than 12 discrete pairs.
+- Noise. The chunk is a feature, within limits.

@@ -1,30 +1,48 @@
-# Punchline P-80
+# Punchline P-80 and K-29
 
-**A USB-C punch card punch and reader for 80-column cards.**
-Open hardware, open firmware, open card stock. Chadworks sells assembled units;
-everything needed to build your own is in this repo.
+![P-80 and K-29](docs/images/p80.png)
 
-> Status: **concept.** The encoder, card templates, and website work today.
-> The hardware hasn't been prototyped yet. See [`hardware/DESIGN.md`](hardware/DESIGN.md).
+**Punch card machines for 80-column cards.**
+Open hardware, open firmware, open card stock. Everything needed to build
+your own, from store-bought and 3D-printed parts, is in this repo. Start with
+[`hardware/BUILD.md`](hardware/BUILD.md).
+
+| Model | What it is |
+|---|---|
+| **P-80** | Desktop punch and reader. Drop a file on its USB drive and it punches the deck, then reads every card back to check it |
+| **K-29** | Keypunch. Sit down and type: each key punches a column, like a 1960s keypunch. Duplicates fields from the last card, runs program cards. No computer needed |
+
+> Status: **concept.** The encoder, the keypunch logic and the card templates
+> work today. The hardware is designed on paper and in OpenSCAD but
+> hasn't been prototyped. See [`hardware/README.md`](hardware/README.md) for
+> exactly what is real and what is still a plan.
 
 ## What's here
 
 | Path | What | License |
 |---|---|---|
-| `hardware/` | Design notes, block diagram, BOM, card spec | CERN-OHL-S-2.0 |
-| `firmware/` | RP2040 firmware. The Hollerith codec is done and tested | GPL-3.0-only |
+| `hardware/` | Build guide, mechanism, read head, electronics, both models, printable parts (OpenSCAD + STL), BOMs with where to buy | CERN-OHL-S-2.0 |
+| `firmware/` | RP2040 firmware. Hollerith codec and K-29 keypunch logic are done and tested | GPL-3.0-only |
 | `tools/hollerith.py` | Encode/decode IBM 029 cards on your computer | GPL-3.0-only |
 | `tools/cardstock_template.py` | Generates the print-and-cut card templates | CERN-OHL-S-2.0 |
 | `templates/` | Ready-to-print PDFs: letter 3-up, 11×17 6-up, printed or blank | CERN-OHL-S-2.0 |
-| `site/` | punchline80.com, as one static page | GPL-3.0-only |
-| `infra/` | CloudFormation + deploy script (S3, CloudFront, Route 53) | GPL-3.0-only |
+| `docs/images/` | Renders of both machines, the card path and the cards | CERN-OHL-S-2.0 |
+| `tools/site_art.py` | Regenerates the card artwork from the real Hollerith codes | CERN-OHL-S-2.0 |
+
+## Pictures
+
+| P-80 writer + reader | Inside: punch and read head | The cards | K-29 keypunch |
+|---|---|---|---|
+| ![P-80](docs/images/p80.png) | ![Card path](docs/images/card-path.png) | ![Cards](docs/images/cards.svg) | ![K-29](docs/images/k29.png) |
+
+These are renders of the design, not photos. Nothing has been built yet.
 
 ## Try it
 
 ```sh
 python3 tools/hollerith.py encode "HELLO, WORLD"
 python3 -m unittest discover -s tools
-make -C firmware test
+make -C firmware test        # Hollerith codec + K-29 keypunch logic
 ```
 
 ## Make cards
@@ -33,22 +51,11 @@ Print `templates/punchline-cards-letter.pdf` at **100% (no fit-to-page)** on
 7-pt cover or ~90 lb index stock, then cut on the trim marks. Each card is
 7⅜ × 3¼ in. Measure one before you cut the rest.
 
-## Deploy the site
-
-From the repo root, on a machine with a logged-in `aws` CLI:
-
-```sh
-cp infra/contact.example.json infra/contact.json   # registrant details, git-ignored
-vim infra/contact.json
-./infra/deploy.sh             # registers the domain (asks first), then deploys
-./infra/deploy.sh --site-only # later updates
-```
-
 ## Licensing
 
 - Hardware design files: [CERN-OHL-S-2.0](LICENSE-HARDWARE). If you
   distribute modified hardware, you have to publish the modified design sources.
-- Firmware, software, and site: [GPL-3.0-only](LICENSE-SOFTWARE).
+- Firmware and software: [GPL-3.0-only](LICENSE-SOFTWARE).
 - "Punchline" and "Chadworks" are names, not licensed with the code. Build and
   sell your own, but call it something else.
 

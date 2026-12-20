@@ -1,17 +1,45 @@
-ref,qty,part,description,status,notes
-U1,1,RP2040,MCU with native USB,proposed,TinyUSB composite MSC+HID+CDC
-U2,1,W25Q128JV,16 MB QSPI flash,proposed,Firmware + PUNCH/DECKS FAT volume
-U3,1,STUSB4500,USB-C PD sink controller,proposed,Request 15 V / 3 A
-U4,1,TPS54331 (or similar),15 V to 5 V buck,proposed,
-U5,1,AP2112K-3.3,3.3 V LDO,proposed,
-U6,1,TMC2209,Stepper driver for card feed,proposed,Quiet mode for reading
-U7,1,DRV8871,DC motor driver for punch bail,proposed,
-Q1-Q12,12,AO3400,Low-side MOSFETs for interposer solenoids,proposed,Flyback diode each
-D1-D12,12,SS14,Flyback diodes,proposed,
-L1-L12,12,TBD,Small push solenoids for interposers,open,Stroke ~2 mm
-M1,1,NEMA 17 (short body),Card-feed stepper,proposed,
-M2,1,TBD,Geared DC motor + encoder for punch bail,open,
-RD1-RD12,12,TBD,IR LED + phototransistor pairs (read head),open,Or linear CIS bar
-S1-S4,4,TBD,Card-present / jam / double-feed sensors,open,
-J1,1,USB-C receptacle,16-pin USB 2.0 + PD,proposed,
-MECH,1,TBD,Punch die set (12 rectangular punches),open,Likely custom wire EDM
+ref,qty,part,where to get it,status,notes
+ELECTRONICS,,,,,
+U1,1,Raspberry Pi Pico (or Pico 2),Micro Center / electronics shop,chosen,TinyUSB composite MSC+HID+CDC
+PSU1,1,12 V 5 A DC power brick + panel barrel jack,Electronics shop / online,chosen,Inline 5 A fuse
+U2,1,LM2596 buck converter module set to 5 V,Online / Micro Center,chosen,Feeds Pico VSYS through a 1N5819 Schottky
+U3,1,TMC2209 stepper driver module,3D-printer parts (Micro Center / online),chosen,UART mode; 16 microsteps
+U4,1,DRV8871 motor driver breakout,Adafruit (Micro Center),chosen,Bail gearmotor
+U5-U6,2,74HC595 shift register (DIP),Electronics shop,chosen,
+U7-U8,2,ULN2803A Darlington array (DIP),Electronics shop,chosen,Built-in flyback diodes
+U9-U10,2,MCP3008 8-ch ADC (DIP),Adafruit / electronics shop,chosen,
+U11,1,HT16K33 0.56 in 4-digit 7-segment backpack (yellow/amber),Adafruit (Micro Center),chosen,Behind smoked acrylic
+C1,1,2200 uF 25 V electrolytic,Electronics shop,chosen,On 12 V rail
+Q1,1,Logic-level N-MOSFET (e.g. IRLZ44N),Electronics shop,chosen,Read-head LED string
+PB1,1,Perfboard 7 x 9 cm + headers + JST connectors,Electronics shop,chosen,Carrier for the modules above
+MOTION,,,,,
+M1,1,NEMA 17 stepper (40 mm body),3D-printer parts,chosen,Drives all transport rollers via one GT2 belt
+M2,1,12 V 37 mm DC gearmotor ~600 rpm with 6 mm D shaft,Online,chosen,Bail cam; printed flywheel with steel washers
+M3,1,N20 12 V gearmotor ~100 rpm,Online,chosen,Picker roller
+L1-L12,12,JF-0530B 12 V push-pull solenoid,Online,chosen,Interposer actuators (hit 5 ms then 25% hold)
+SV1,1,SG90 micro servo,Hobby shop / online,chosen,Reject gate
+B1,1,GT2 6 mm closed-loop belt + 20T 8 mm-bore pulleys (x8),3D-printer parts,chosen,Length to suit; printed tensioner
+R1,7,8 mm steel rod 100 mm,3D-printer parts / hardware store,chosen,Drive roller shafts
+BR1,22,608 bearing,Skate shop / hardware store,chosen,Shafts and idlers
+OR1,1,O-ring assortment (NBR),Hardware store,chosen,Roller tyres: 2 mm cross-section on printed hubs
+SPR1,1,Compression/extension spring assortment,Hardware store,chosen,Idlers and interposer returns
+PUNCH TOOLING,,,,,
+P1-P12,12,1/16 in x 1 in hardened steel dowel pin,Hardware store pin assortment / online,chosen,The punches (round holes; see modules/punch-module.md)
+DIE1,1,1/4 x 1 in steel flat bar 6 in (O1 tool steel preferred; mild steel works),Hardware store / online,chosen,Die and bail bar; drilled through printed jig
+DR1,1,1/16 in and 1/8 in cobalt drill bits,Hardware store,chosen,Die holes and relief
+SENSING,,,,,
+RD1-RD12,12,3 mm 940 nm IR LED,Electronics shop,chosen,Read head emitters
+RD13-RD24,12,3 mm IR phototransistor,Electronics shop,chosen,Read head detectors
+S1-S4,4,TCRT5000 IR sensor module,Online,chosen,Hopper empty / leading edge / double feed / stacker full (analog out)
+S5,1,Slotted optical sensor module (H206 type),Online,chosen,Cam top-dead-centre
+SW1,2,Lever microswitch,Electronics shop,chosen,Cover interlock (in series with bail motor) and chad drawer
+FRONT PANEL,,,,,
+SW2-SW5,4,Bat-handle toggle (ON)-OFF momentary chrome,Electronics shop,chosen,FEED REL START STOP; resistor ladder to GP26
+LP1-LP4,4,5 mm amber LED + chrome panel bezel,Electronics shop,chosen,READY CHECK HOPPER CHAD
+BZ1,1,Piezo buzzer,Electronics shop,chosen,
+STRUCTURE,,,,,
+PRT,1,3D-printed parts,Your printer (PETG),designed,See printed/README.md
+WOOD1,2,3/4 in walnut or oak board 10 x 6 in,Hardware store / lumber yard,chosen,Side cheeks
+ACR1,1,3 mm smoked grey acrylic 12 x 4 in,Hardware store / plastics shop,chosen,Card window and display window
+HW1,1,M3/M4 screws + M3 heat-set inserts assortment,Hardware store / online,chosen,
+FT1,4,Rubber feet,Hardware store,chosen,
