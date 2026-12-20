@@ -1,0 +1,17 @@
+ref,qty,part,description,status,notes
+U1,1,RP2040,MCU with native USB,proposed,TinyUSB composite MSC+HID+CDC
+U2,1,W25Q128JV,16 MB QSPI flash,proposed,Firmware + PUNCH/DECKS FAT volume
+U3,1,STUSB4500,USB-C PD sink controller,proposed,Request 15 V / 3 A
+U4,1,TPS54331 (or similar),15 V to 5 V buck,proposed,
+U5,1,AP2112K-3.3,3.3 V LDO,proposed,
+U6,1,TMC2209,Stepper driver for card feed,proposed,Quiet mode for reading
+U7,1,DRV8871,DC motor driver for punch bail,proposed,
+Q1-Q12,12,AO3400,Low-side MOSFETs for interposer solenoids,proposed,Flyback diode each
+D1-D12,12,SS14,Flyback diodes,proposed,
+L1-L12,12,TBD,Small push solenoids for interposers,open,Stroke ~2 mm
+M1,1,NEMA 17 (short body),Card-feed stepper,proposed,
+M2,1,TBD,Geared DC motor + encoder for punch bail,open,
+RD1-RD12,12,TBD,IR LED + phototransistor pairs (read head),open,Or linear CIS bar
+S1-S4,4,TBD,Card-present / jam / double-feed sensors,open,
+J1,1,USB-C receptacle,16-pin USB 2.0 + PD,proposed,
+MECH,1,TBD,Punch die set (12 rectangular punches),open,Likely custom wire EDM

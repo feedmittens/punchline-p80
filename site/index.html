@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Punchline P-80 by Chadworks: USB punch card punch and reader</title>
+<meta name="description" content="The Punchline P-80 punches and reads standard 80-column cards over USB-C. No drivers. Open hardware.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EFE4C8}
+a{color:#1B1A17}a:hover{color:#B23A22}
+input:focus{outline:3px solid #B23A22;outline-offset:2px}
+@keyframes chunk{from{transform:translateY(-6px);opacity:.4}to{transform:none;opacity:1}}
+.hole{animation:chunk .18s ease-out}
+@media (prefers-reduced-motion: reduce){.hole{animation:none}}
+</style>
+</head>
+<body>
+<div style="font-family: Archivo, system-ui, sans-serif; color: #1B1A17; background: #EFE4C8; min-height: 100vh">
+
+<!-- NAV -->
+<header style="border-bottom: 2px solid #1B1A17; background: #EFE4C8">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 900; font-size: 22px; letter-spacing: -0.02em">
+<svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M4 1h29v20H1V4z" fill="#F7EEDA" stroke="#1B1A17" stroke-width="2"/><rect x="8" y="6" width="2" height="5" fill="#1B1A17"/><rect x="13" y="11" width="2" height="5" fill="#1B1A17"/><rect x="18" y="6" width="2" height="5" fill="#1B1A17"/><rect x="23" y="13" width="2" height="5" fill="#1B1A17"/><rect x="27" y="8" width="2" height="5" fill="#1B1A17"/></svg>
+CHADWORKS
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; font-family: 'IBM Plex Mono', monospace; font-size: 14px">
+<a href="#demo" style="text-decoration: none; padding: 12px 0">Try it</a>
+<a href="#specs" style="text-decoration: none; padding: 12px 0">Specs</a>
+<a href="#stock" style="text-decoration: none; padding: 12px 0">Card stock</a>
+<a href="#reserve" style="text-decoration: none; padding: 12px 0">Reserve</a>
+</div>
+</nav>
+</header>
+
+<!-- HERO -->
+<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 40px">
+<p style="margin: 0 0 18px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.12em; color: #8A2F1C">MODEL P-80 · SHIPPING 2027 · 80 COLUMNS × 12 ROWS</p>
+<h1 style="margin: 0; font-size: clamp(48px, 8vw, 112px); line-height: 0.92; font-weight: 900; letter-spacing: -0.04em; max-width: 1000px">Data you can hold.<br>Data you can drop.</h1>
+<p style="margin: 28px 0 0; font-size: 22px; line-height: 1.45; max-width: 720px">The Punchline P-80 punches and reads standard 80-column cards over a single USB-C cable. No drivers. No cloud. No firmware that phones home. Just 960 tiny decisions per card, made permanently, in paper.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px">
+<a href="#reserve" style="background: #1B1A17; color: #F7EEDA; text-decoration: none; padding: 16px 26px; font-weight: 700; font-size: 17px; border: 2px solid #1B1A17">Reserve a P-80 — $349</a>
+<a href="#demo" style="color: #1B1A17; text-decoration: none; padding: 16px 26px; font-weight: 700; font-size: 17px; border: 2px solid #1B1A17">Punch a card in your browser</a>
+</div>
+</section>
+
+<!-- LIVE CARD DEMO -->
+<section id="demo" style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 64px">
+<div style="background: #1B1A17; color: #F7EEDA; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px">
+<div>
+<h2 style="margin: 0; font-size: 28px; font-weight: 800">The P-80 punch preview</h2>
+<p style="margin: 6px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #D9CDB0">Real IBM 029 Hollerith encoding. Type up to 80 characters; each one is a column.</p>
+</div>
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #F2B8A6"><span id="cols">0</span> / 80 COLUMNS · <span id="holecount">0</span> HOLES</p>
+</div>
+<label for="cardtext" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.1em; color: #D9CDB0">CARD TEXT</label>
+<input id="cardtext" type="text" maxlength="80" value="HELLO, WORLD. DATA YOU CAN DROP ON THE FLOOR." spellcheck="false" autocomplete="off" style="margin-top: -12px; width: 100%; box-sizing: border-box; background: #2B2925; color: #F7EEDA; border: 2px solid #5A554B; padding: 14px 16px; font-family: 'IBM Plex Mono', monospace; font-size: 18px; text-transform: uppercase">
+<div style="overflow-x: auto; padding: 4px 0 8px">
+<div role="img" id="card" aria-label="Punched card" style="min-width: 960px; background: #F4E9CF; color: #1B1A17; position: relative; padding: 22px 18px 16px 18px; clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%, 0 22px); box-sizing: border-box; aspect-ratio: 7.375 / 3.25">
+<div id="printline" aria-hidden="true" style="display: grid; grid-template-columns: repeat(80, minmax(0, 1fr)); height: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; text-align: center; margin-bottom: 4px"></div>
+<div id="holes" aria-hidden="true" style="display: grid; grid-template-columns: repeat(80, minmax(0, 1fr)); height: calc(100% - 36px)"></div>
+<p aria-hidden="true" style="position: absolute; right: 18px; bottom: 2px; margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #9A6A55">CHADWORKS 5081-C · PUNCHLINE STOCK</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #D9CDB0">
+<p style="margin: 0">1 card = 80 bytes</p>
+<p style="margin: 0">1 MB = 13,108 cards</p>
+<p style="margin: 0">1 MB deck ≈ 7.6 ft tall</p>
+</div>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="specs" style="border-top: 2px solid #1B1A17; border-bottom: 2px solid #1B1A17; background: #F7EEDA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px">
+<h2 style="margin: 0 0 12px; font-size: clamp(36px, 5vw, 56px); font-weight: 900; letter-spacing: -0.03em">Plugs in like it's 2027. Thinks like it's 1964.</h2>
+<p style="margin: 0 0 40px; font-size: 19px; line-height: 1.5; max-width: 760px">The P-80 shows up on your computer as two boring, universally supported USB devices. That's the whole trick, and it's why it works on everything.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
+<div style="border: 2px solid #1B1A17; padding: 24px; background: #EFE4C8">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #8A2F1C">01 · PUNCH</p>
+<h3 style="margin: 10px 0 8px; font-size: 22px">Drag a file. Hear the chunk.</h3>
+<p style="margin: 0; line-height: 1.55">The P-80 mounts as a tiny USB drive called <b>PUNCH</b>. Drop a .txt or any file in it and the hopper starts feeding. Text punches as Hollerith; binary punches as column-binary, 120 bits a card.</p>
+</div>
+<div style="border: 2px solid #1B1A17; padding: 24px; background: #EFE4C8">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #8A2F1C">02 · READ</p>
+<h3 style="margin: 10px 0 8px; font-size: 22px">It types into whatever's open.</h3>
+<p style="margin: 0; line-height: 1.55">Feed a deck and the optical reader enumerates as a standard USB keyboard, so cards "type" straight into vim, a terminal, or a spreadsheet. Reads 300 cards a minute. Also writes every deck back to the drive as a file.</p>
+</div>
+<div style="border: 2px solid #1B1A17; padding: 24px; background: #EFE4C8">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #8A2F1C">03 · VERIFY</p>
+<h3 style="margin: 10px 0 8px; font-size: 22px">Every card read back.</h3>
+<p style="margin: 0; line-height: 1.55">Each punched card passes the read head before it hits the stacker. A mispunch is flagged, set aside in the reject pocket, and repunched. Your data is correct or it's on the floor where you can see it.</p>
+</div>
+</div>
+
+<div style="margin-top: 48px; overflow-x: auto; border: 2px solid #1B1A17; background: #EFE4C8">
+<table style="width: 100%; min-width: 620px; border-collapse: collapse; font-size: 16px">
+<caption style="text-align: left; padding: 16px 20px; font-weight: 800; font-size: 20px; border-bottom: 2px solid #1B1A17">P-80 specifications</caption>
+<tbody style="font-family: 'IBM Plex Mono', monospace; font-size: 14px">
+<tr style="border-bottom: 1px solid #C9B98F"><th scope="row" style="text-align: left; padding: 12px 20px; width: 34%">Connection</th><td style="padding: 12px 20px">USB-C (USB 2.0). Composite device: Mass Storage + HID keyboard</td></tr>
+<tr style="border-bottom: 1px solid #C9B98F"><th scope="row" style="text-align: left; padding: 12px 20px">Works with</th><td style="padding: 12px 20px">macOS, Windows, Linux (yes, AlmaLinux too), ChromeOS, iPadOS. No drivers</td></tr>
+<tr style="border-bottom: 1px solid #C9B98F"><th scope="row" style="text-align: left; padding: 12px 20px">Card format</th><td style="padding: 12px 20px">IBM-style 80 column × 12 row, rectangular holes, 7⅜ × 3¼ in</td></tr>
+<tr style="border-bottom: 1px solid #C9B98F"><th scope="row" style="text-align: left; padding: 12px 20px">Encodings</th><td style="padding: 12px 20px">Hollerith (IBM 029), EBCDIC, column-binary</td></tr>
+<tr style="border-bottom: 1px solid #C9B98F"><th scope="row" style="text-align: left; padding: 12px 20px">Punch speed</th><td style="padding: 12px 20px">~40 cards per minute, a satisfying 12 chunks per second</td></tr>
+<tr style="border-bottom: 1px solid #C9B98F"><th scope="row" style="text-align: left; padding: 12px 20px">Read speed</th><td style="padding: 12px 20px">300 cards per minute, optical</td></tr>
+<tr style="border-bottom: 1px solid #C9B98F"><th scope="row" style="text-align: left; padding: 12px 20px">Hopper / stacker</th><td style="padding: 12px 20px">250 cards in, 250 out, plus a reject pocket</td></tr>
+<tr style="border-bottom: 1px solid #C9B98F"><th scope="row" style="text-align: left; padding: 12px 20px">Chad bin</th><td style="padding: 12px 20px">Holds ~20,000 cards' worth. Confetti not included; it is generated</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 12px 20px">Power</th><td style="padding: 12px 20px">USB-C PD, 45 W</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- CARD STOCK -->
+<section id="stock" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px">
+<h2 style="margin: 0 0 12px; font-size: clamp(36px, 5vw, 56px); font-weight: 900; letter-spacing: -0.03em">The card is the medium.</h2>
+<p style="margin: 0 0 36px; font-size: 19px; line-height: 1.5; max-width: 760px">The P-80 takes the same card IBM standardized in 1928: 7⅜ by 3¼ inches, 0.007 inches thick. Nobody's made it in volume for decades, so we're making it again. Or cut your own.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<div style="border: 2px solid #1B1A17; padding: 28px; background: #F7EEDA; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #8A2F1C">CHADWORKS 5081-C</p>
+<h3 style="margin: 0; font-size: 26px">Punchline card stock</h3>
+<p style="margin: 0; line-height: 1.55">Cream, pre-printed digit rows, one clipped corner so you always know which way is up. Box of 2,000.</p>
+<p style="margin: 0; font-size: 34px; font-weight: 900">$29 <span style="font-size: 16px; font-weight: 600">/ 2,000 cards</span></p>
+</div>
+<div style="border: 2px solid #1B1A17; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #8A2F1C">BYO STOCK</p>
+<h3 style="margin: 0; font-size: 26px">Cut your own</h3>
+<p style="margin: 0; line-height: 1.55">Any smooth 7-pt cover or ~90 lb index stock works. A letter sheet yields 3 cards; an 11 × 17 sheet yields 6 with almost no waste. Our free <a href="templates/punchline-cards-letter.pdf">letter</a> and <a href="templates/punchline-cards-tabloid.pdf">11 × 17</a> trim templates are a printer and a guillotine away.</p>
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px">Tolerance: ±0.005 in on width. The hopper is fussy. So were we.</p>
+</div>
+</div>
+</section>
+
+<!-- RESERVE -->
+<section id="reserve" style="background: #B23A22; color: #FFF6E8; border-top: 2px solid #1B1A17">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between">
+<div style="flex: 999 1 520px; min-width: 0">
+<h2 style="margin: 0 0 12px; font-size: clamp(36px, 5vw, 60px); font-weight: 900; letter-spacing: -0.03em">Get in the queue.</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 620px">Batch jobs were always about waiting your turn. First P-80s ship in 2027 with a starter box of 500 cards and a mug that says DO NOT FOLD, SPINDLE OR MUTILATE.</p>
+</div>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 12px">
+<button type="button" id="reserve-btn" style="background: #1B1A17; color: #FFF6E8; border: 2px solid #1B1A17; padding: 18px 28px; font-family: Archivo, sans-serif; font-weight: 800; font-size: 19px; cursor: pointer; min-height: 56px">Reserve a P-80 — $349</button>
+<p role="status" style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px; min-height: 20px" id="reserve-note">No payment today. Ships 2027.</p>
+</div>
+</div>
+</section>
+
+<footer style="background: #1B1A17; color: #D9CDB0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 13px">
+<p style="margin: 0">© 2026 Chadworks. Do not fold, spindle or mutilate.</p>
+<p style="margin: 0">Punchline P-80 is a concept product and open hardware (CERN-OHL-S-2.0). <a id="src" href="#" style="color:#F2B8A6">Source</a>. Not affiliated with IBM.</p>
+</div>
+</footer>
+</div>
+<script>
+// Hollerith encoding: same table as tools/hollerith.py (IBM 029).
+const GITHUB_URL = "https://github.com/feedmittens/punchline-p80";
+const T = {" ":[],"&":[12],"-":[11],"/":[0,1],".":[12,3,8],"<":[12,4,8],"(":[12,5,8],"+":[12,6,8],"|":[12,7,8],
+ "!":[11,2,8],"$":[11,3,8],"*":[11,4,8],")":[11,5,8],";":[11,6,8],",":[0,3,8],"%":[0,4,8],"_":[0,5,8],">":[0,6,8],"?":[0,7,8],
+ ":":[2,8],"#":[3,8],"@":[4,8],"'":[5,8],"=":[6,8],'"':[7,8]};
+for (let d = 0; d < 10; d++) T[String(d)] = [d];
+"ABCDEFGHI".split("").forEach((c, i) => T[c] = [12, i + 1]);
+"JKLMNOPQR".split("").forEach((c, i) => T[c] = [11, i + 1]);
+"STUVWXYZ".split("").forEach((c, i) => T[c] = [0, i + 2]);
+const ROWS = [12, 11, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+const input = document.getElementById("cardtext");
+const holes = document.getElementById("holes"), print = document.getElementById("printline");
+const cells = [], chars = [], prev = [];
+for (let c = 0; c < 80; c++) {
+  const s = document.createElement("span"); print.appendChild(s); chars.push(s);
+  const col = document.createElement("div");
+  col.style.cssText = "display:grid;grid-template-rows:repeat(12,minmax(0,1fr));align-items:center;justify-items:center";
+  cells.push(ROWS.map(() => col.appendChild(document.createElement("span"))));
+  holes.appendChild(col);
+}
+function draw() {
+  const text = input.value.toUpperCase().slice(0, 80);
+  if (input.value !== text) input.value = text;
+  let n = 0;
+  for (let c = 0; c < 80; c++) {
+    const ch = text[c] || " ", p = T[ch] || [];
+    n += p.length;
+    chars[c].textContent = ch === " " ? "\u00a0" : ch;
+    const key = p.join();
+    if (prev[c] === key) continue;
+    prev[c] = key;
+    ROWS.forEach((r, i) => {
+      const e = cells[c][i];
+      if (p.includes(r)) {
+        e.className = "hole"; e.textContent = "";
+        e.style.cssText = "display:block;width:6px;height:72%;background:#1B1A17";
+      } else {
+        e.className = ""; e.textContent = r <= 9 ? String(r) : "";
+        e.style.cssText = "font-family:'IBM Plex Mono',monospace;font-size:8px;color:#9A6A55";
+      }
+    });
+  }
+  document.getElementById("cols").textContent = text.replace(/\s+$/, "").length;
+  document.getElementById("holecount").textContent = n;
+  document.getElementById("card").setAttribute("aria-label", "Punched card encoding: " + (text.trim() || "blank card"));
+}
+input.addEventListener("input", draw);
+draw();
+document.getElementById("reserve-btn").addEventListener("click", (e) => {
+  e.currentTarget.textContent = "You\u2019re in the queue";
+  document.getElementById("reserve-note").textContent = "JOB #8013 SUBMITTED. PLEASE WAIT FOR YOUR OUTPUT AT THE WINDOW.";
+});
+const src = document.getElementById("src");
+if (GITHUB_URL) src.href = GITHUB_URL; else src.remove();
+</script>
+
+</body>
+</html>
