@@ -1,10 +1,8 @@
 ref,qty,part,where to get it,status,notes
 BASE,1,P-80 BOM,see ../BOM.csv,—,Everything except the reject-gate servo use (SV1 becomes the column gauge)
-U12,1,TCA8418 keypad matrix breakout,Adafruit (Micro Center),chosen,I2C; interrupt on GP13
-SW-K,67,MX-compatible clicky key switch,Micro Center / keyboard shops,chosen,MX Blue class
-KC,67,Round typewriter-style keycap (MX stem),Keyboard shops / online,chosen,Brown/black/red/amber sets
-D-K,67,1N4148 diode,Electronics shop,chosen,Hand-wired matrix (no PCB)
-PLATE,1,Printed keyboard plate (tiles),Your printer,designed,printed/k29_key_plate.scad
+KBD1,1,USB keyboard (wired; a typewriter-style one with round keys looks right),Micro Center / Best Buy / online,chosen,Any standard USB HID keyboard works; full-size recommended for the numeric keypad
+J2,1,USB-A female jack (panel mount or breakout),Electronics shop / online,chosen,Wired to GP14/GP15 through 22 ohm resistors; 5 V from the buck
+R-USB,2,22 ohm resistor,Electronics shop,chosen,Series resistors on D+ and D-
 GAUGE,1,Printed column-gauge dial + pointer,Your printer,designed,printed/k29_gauge.scad; driven by SV1
 SW6-SW8,3,Bat-handle toggle ON-OFF latching chrome,Electronics shop,chosen,PROG / AUTO FEED / POWER
 LP5-LP8,4,5 mm amber LED + chrome bezel,Electronics shop,chosen,READY CHECK PROG ALPHA

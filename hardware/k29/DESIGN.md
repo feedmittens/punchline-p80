@@ -45,19 +45,19 @@ In a numeric field, letter keys are refused (CHECK lamp, buzz) unless you hold
 
 ## Keyboard
 
-67 keys on a typewriter-style layout. Round keycaps on store-bought
-MX-compatible clicky switches in a printed plate
-([`../printed/k29_key_plate.scad`](../printed/k29_key_plate.scad)),
-hand-wired with diodes and scanned by an Adafruit TCA8418 breakout on the I2C bus. See
+The K-29 uses a **store-bought USB keyboard**, plugged into a USB-A jack on
+the front. A typewriter-style keyboard with round keys suits the look. The
+Pico reads it as a USB host on two spare pins (Pico-PIO-USB), so no computer
+is involved. The key map, including multi-punch with Right Alt, is in
 [`keyboard-layout.md`](keyboard-layout.md).
 
 | Group | Keys |
 |---|---|
-| Characters | A–Z, 0–9, and every IBM 029 punctuation mark: `& - / . < ( + \| ! $ * ) ; , % _ > ? : # @ ' = "` (via SHIFT) |
-| Card | FEED, REL, SKIP, DUP, SPACE, BKSP |
-| Shift | SHIFT, ALPHA, NUMERIC |
-| Program | PROG LOAD (the PROG on/off toggle is on the panel) |
-| Row pad | 12 keys labelled 12, 11, 0–9, plus **PCH**. Hold the rows you want, press PCH, and that exact combination is punched in one column. This is how you punch codes no key has, including column-binary by hand |
+| Characters | Letters, digits and every IBM 029 punctuation mark, as on a US keyboard |
+| Card | F1 FEED, Enter or F2 REL, F3 SKIP, F4 DUP, Space, Backspace |
+| Shift | Caps Lock = ALPHA, Num Lock = NUMERIC |
+| Program | F5 PROG LOAD (the PROG on/off toggle is on the panel) |
+| Multi-punch | Hold Right Alt, press rows (`=` 12, `-` 11, `0`–`9`), release |
 
 ## Panel and indicators
 
@@ -73,20 +73,20 @@ hand-wired with diodes and scanned by an Adafruit TCA8418 breakout on the I2C bu
 
 | | |
 |---|---|
-| Size | About 480 × 380 × 190 mm (W × D × H), keyboard deck sloped 8° |
+| Size | About 480 × 380 × 190 mm (W × D × H), with a deck in front where the keyboard sits |
 | Card path | Along the top rear, right to left: hopper, punch, read, stacker, under a hinged smoked cover |
 | Hopper / stacker | 250 / 250 cards |
 | Chad drawer | Same drawer as the P-80, pulls out from the right side |
-| Power | 12 V 5 A DC brick. No computer needed |
+| Power | USB-C PD charger, 15 V at 45 W or more. No computer needed |
 | USB data (optional) | Same composite device as the P-80: decks you type appear in `DECKS/` |
 
 ## What's different from the P-80
 
 | | P-80 | K-29 |
 |---|---|---|
-| Input | Files over USB | Keyboard |
+| Input | Files over USB | A store-bought USB keyboard |
 | Read station used for | Verify | DUP, PROG LOAD, reading decks |
 | Reject pocket | Yes | No (you can see every card) |
 | Servo on GP22 | Reject gate | Column gauge |
-| GP13 | Spare | Keyboard interrupt |
+| GP14/GP15 | Spare | USB host for the keyboard |
 | Punch speed | Up to 10 columns/s | As fast as you type (same 10/s limit) |

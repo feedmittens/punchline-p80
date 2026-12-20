@@ -14,7 +14,7 @@
   the slit sits inside a hole and the edges are clean.
 - Card stock passes some infrared, a hole passes all of it. The firmware sets
   each channel's threshold between the two, so the card doesn't have to be opaque.
-- The LEDs run from 12 V in strings of three with one resistor each, switched
+- The LEDs run from the 15 V rail in strings of three with one resistor each, switched
   by one PWM'd MOSFET, so the brightness can be turned down for thin stock and
   up for dark stock.
 

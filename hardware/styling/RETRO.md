@@ -39,7 +39,7 @@ mid-century office-equipment vocabulary.
   (A Nixie-tube upgrade board is a fun later option, but it needs 170 V, so
   it isn't in the base design.)
 - The K-29's swinging **column gauge** pointer, on a printed arc from 1 to 80.
-- Round typewriter keycaps with chrome rings on the K-29.
+- On the K-29, a store-bought typewriter-style USB keyboard with round keys.
 - A window over the card path, so you can watch the cards move and the read
   station pick up the last card.
 - The chad drawer is a real drawer with a chrome pull, labelled `CHAD`.

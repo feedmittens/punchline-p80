@@ -18,7 +18,6 @@ STLs are in [`stl/`](stl).
 | Read head, detector half | `read_head.scad` (`render="bottom"`) | 1 / 1 | Black filament |
 | Hopper | `hopper.scad` (`half="left"`, `"right"`) | 1 set / 1 set | Glue or screw the halves |
 | Column gauge dial + pointer | `k29_gauge.scad` | — / 1 | Colour-change to black for the ticks and numbers |
-| Key plate | `k29_key_plate.scad` (`tile=0,1,2`) | — / 1 set | MX switches clip into 14 mm cutouts |
 
 The enclosure shells are still massing models in [`../enclosure`](../enclosure).
 The plan is printed front and side panels in oyster PETG between hardwood

@@ -14,7 +14,7 @@ custom circuit boards and no machine-shop parts are needed for the DIY build.
 iron, a multimeter, files, a hacksaw, a tap set (M3), feeler gauges and
 calipers.
 
-**Parts:** [`BOM.csv`](BOM.csv) for the P-80; add [`k29/BOM.csv`](k29/BOM.csv)
+**Parts:** [`BOM.csv`](BOM.csv) for the P-80, plus a USB-C laptop charger (45 W or more); add [`k29/BOM.csv`](k29/BOM.csv)
 for the K-29. **Printed parts:** [`printed/`](printed).
 
 ## Order of work
@@ -35,8 +35,8 @@ for the K-29. **Printed parts:** [`printed/`](printed).
    [`electronics/mainboard.md`](electronics/mainboard.md).
 7. **Flash the firmware** (`firmware/`) and run the calibration: card
    registration, then read-head thresholds.
-8. **K-29 only:** hand-wire the 67-key matrix with diodes to the TCA8418,
-   and fit the column gauge.
+8. **K-29 only:** wire the USB-A keyboard jack to GP14/GP15 through two 22 Ω
+   resistors, fit the column gauge, and plug in any USB keyboard.
 
 ## Cards
 

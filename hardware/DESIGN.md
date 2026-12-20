@@ -60,7 +60,7 @@ placeholder figures.
 | Read only | About 100 cards a minute |
 | Hopper / stacker | 250 cards in, 250 out, reject pocket for 20 |
 | Chad drawer | 1.6 L, about 20,000 typical text cards |
-| Power | 12 V 5 A DC brick; USB for data |
+| Power | USB-C PD charger, 15 V at 45 W or more; read-only on 5 V. Separate USB port for data |
 | Size | About 420 × 230 × 150 mm |
 
 ## Firmware status

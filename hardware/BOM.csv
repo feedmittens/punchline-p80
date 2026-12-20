@@ -1,22 +1,22 @@
 ref,qty,part,where to get it,status,notes
 ELECTRONICS,,,,,
 U1,1,Raspberry Pi Pico (or Pico 2),Micro Center / electronics shop,chosen,TinyUSB composite MSC+HID+CDC
-PSU1,1,12 V 5 A DC power brick + panel barrel jack,Electronics shop / online,chosen,Inline 5 A fuse
-U2,1,LM2596 buck converter module set to 5 V,Online / Micro Center,chosen,Feeds Pico VSYS through a 1N5819 Schottky
+PSU1,1,USB-C PD trigger board (set to 15 V) + USB-C PD charger 45 W or more,Electronics shop / online / any laptop charger,chosen,Inline 4 A fuse; falls back to read-only on 5 V
+U2,1,LM2596 buck converter module set to 5 V,Online / Micro Center,chosen,15 V in; feeds Pico VSYS through a 1N5819 Schottky
 U3,1,TMC2209 stepper driver module,3D-printer parts (Micro Center / online),chosen,UART mode; 16 microsteps
 U4,1,DRV8871 motor driver breakout,Adafruit (Micro Center),chosen,Bail gearmotor
 U5-U6,2,74HC595 shift register (DIP),Electronics shop,chosen,
 U7-U8,2,ULN2803A Darlington array (DIP),Electronics shop,chosen,Built-in flyback diodes
 U9-U10,2,MCP3008 8-ch ADC (DIP),Adafruit / electronics shop,chosen,
 U11,1,HT16K33 0.56 in 4-digit 7-segment backpack (yellow/amber),Adafruit (Micro Center),chosen,Behind smoked acrylic
-C1,1,2200 uF 25 V electrolytic,Electronics shop,chosen,On 12 V rail
+C1,1,2200 uF 25 V electrolytic,Electronics shop,chosen,On 15 V rail
 Q1,1,Logic-level N-MOSFET (e.g. IRLZ44N),Electronics shop,chosen,Read-head LED string
 PB1,1,Perfboard 7 x 9 cm + headers + JST connectors,Electronics shop,chosen,Carrier for the modules above
 MOTION,,,,,
 M1,1,NEMA 17 stepper (40 mm body),3D-printer parts,chosen,Drives all transport rollers via one GT2 belt
-M2,1,12 V 37 mm DC gearmotor ~600 rpm with 6 mm D shaft,Online,chosen,Bail cam; printed flywheel with steel washers
+M2,1,12 V 37 mm DC gearmotor ~600 rpm with 6 mm D shaft,Online,chosen,Bail cam; on the 15 V rail with PWM capped at 80%; printed flywheel with steel washers
 M3,1,N20 12 V gearmotor ~100 rpm,Online,chosen,Picker roller
-L1-L12,12,JF-0530B 12 V push-pull solenoid,Online,chosen,Interposer actuators (hit 5 ms then 25% hold)
+L1-L12,12,JF-0530B 12 V push-pull solenoid,Online,chosen,Interposer actuators on the 15 V rail (hit 5 ms then 25% hold)
 SV1,1,SG90 micro servo,Hobby shop / online,chosen,Reject gate
 B1,1,GT2 6 mm closed-loop belt + 20T 8 mm-bore pulleys (x8),3D-printer parts,chosen,Length to suit; printed tensioner
 R1,7,8 mm steel rod 100 mm,3D-printer parts / hardware store,chosen,Drive roller shafts

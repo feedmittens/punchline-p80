@@ -34,7 +34,7 @@ written down well enough to start a prototype, not that they are proven.
 | Punch module: mechanism, force and power estimate | Designed (first-pass numbers), DIY version uses store-bought dowel-pin punches and a drilled steel die |
 | Read module: optics, sampling, calibration | Designed |
 | Electronics: modules, pin map, power budget | Designed. Off-the-shelf modules, no custom PCB. Wiring diagram not drawn yet |
-| Printed parts (punch block, die jig, interposers, cam, levers, frames, rollers, read head, hopper, K-29 gauge and key plate) | **Parametric OpenSCAD with STLs.** Not test-printed |
+| Printed parts (punch block, die jig, interposers, cam, levers, frames, rollers, read head, hopper, K-29 gauge) | **Parametric OpenSCAD with STLs.** Not test-printed |
 | Enclosures (P-80, K-29) | Massing models only. Printable panels are next |
 | Rectangular (IBM-style) punch and die | Optional upgrade. Needs a machine shop (wire EDM) |
 | Firmware: USB composite, motion, read, verify | Not written |

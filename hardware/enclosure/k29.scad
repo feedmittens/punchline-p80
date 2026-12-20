@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: CERN-OHL-S-2.0
 // Punchline K-29 keypunch: massing model.
-// Card path along the top rear, right to left; keyboard deck in front, sloped 8 deg.
+// Card path along the top rear, right to left; a sloped deck in front holds a store-bought USB keyboard.
 include <common.scad>
 
 W = 480; D = 380; H = 190;
@@ -63,7 +63,7 @@ module key(cap = WALNUT, d = 17) {
 
 module keyboard() {
     // deck surface: 8 deg slope from the front edge up to the panel
-    translate([30, 12, PLINTH + FRONT_H + 12 * TAN]) rotate([DECK_SLOPE, 0, 0]) {
+    translate([40, 22, PLINTH + FRONT_H + 22 * TAN + 6]) rotate([DECK_SLOPE, 0, 0]) {
         rows = [[6, 0], [12, 0], [11, 9], [12, 4], [11, 14], [1, 0]];
         for (r = [0 : 5]) {
             n = rows[r][0];
@@ -74,8 +74,9 @@ module keyboard() {
         // space bar
         color(CHROME) translate([90, 128 - 5 * 23 - 8, 0]) cube([150, 14, 6]);
         color(WALNUT) translate([92, 128 - 5 * 23 - 6, 6]) cube([146, 10, 4]);
-        // row pad on the right
-        for (i = [0 : 12]) translate([350 + (i % 3) * 22, 128 - floor(i / 3) * 23, 0]) key(AMBER, 15);
+        // the keyboard is a store-bought typewriter-style USB keyboard sitting on the deck
+        color("#2E2A26") translate([0, -12, -6]) rounded_box([330, 160, 6], 5);
+        color(CHROME) translate([300, 140, -2]) rotate([-90, 0, 0]) cylinder(d = 4, h = 30);  // cable to the USB-A jack
     }
 }
 
